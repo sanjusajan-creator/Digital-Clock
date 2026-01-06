@@ -1,0 +1,85 @@
+body {
+  background-color: black;
+  font-family: sans-serif;
+}
+
+h1 {
+  font-size: 2.5rem;
+  border-bottom: 2px solid lightslategrey;
+  background: linear-gradient(90deg, #00dbde, #fc00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.clock {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 8rem;
+  background-color: #1a1a1a;
+  border-radius: 1rem;
+  font-size: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.clock p {
+  font-size: 0.85rem;
+}
+
+.clock::before,
+.clock::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 90%;
+  height: 8rem;
+  transform-origin: bottom right;
+  animation: animate 5s linear infinite;
+}
+
+.clock::before {
+  background: linear-gradient(0deg, transparent, transparent, #2370f5, #2370f5, #2370f5);
+}
+
+.clock::after {
+  background: linear-gradient(0deg, transparent, transparent, #b91fdc, #b91fdc, #b91fdc);
+  animation-delay: -3s;
+  z-index: 0;
+}
+
+.front-clock {
+  text-align: center;
+  padding-top: 0.6rem;
+  background-color: #0d0d0d;
+  width: 95%;
+  height: 95%;
+  border-radius: 1rem;
+  z-index: 1;
+}
+
+@keyframes animate {
+  0% {
+    transform: rotate(0deg);
+}
+  100% {
+    transform: rotate(360deg);
+}
+}
+
+#hour {
+  color: #ff4500;
+  text-shadow: 0 0 15px #ff4500, 0 0 30px #ff4500;
+}
+
+#minute {
+  color: #ff00ff;
+  text-shadow: 0 0 15px #ff00ff, 0 0 30px #ff00ff;
+}
+
+#second {
+  color: #00ff40;
+  text-shadow: 0 0 15px #00ff40, 0 0 30px #00ff40;
+}
